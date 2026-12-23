@@ -54,7 +54,7 @@ export default function ProjectModal({ p, onClose }: { p: Project; onClose: () =
         exit={{ opacity: 0, y: 12, scale: 0.985, transition: { duration: 0.22, ease: EASE } }}
         transition={{ duration: 0.38, ease: EASE }}
       >
-        <button ref={closeRef} className="btn close mono" onClick={onClose}>Close</button>
+        <button ref={closeRef} className="btn close mono" aria-label="Close case study" onClick={onClose}>Close</button>
         <motion.div {...contentRise(0.06)}>
           <p className="mono">{p.kicker} · {p.status}</p>
           <h3 id="pm-t" className="big">{p.title}</h3>

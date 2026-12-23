@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { profile } from '../data/profile'
 import ArchViz from '../components/ArchViz'
@@ -6,10 +6,17 @@ import { useTypewriter } from '../components/useTypewriter'
 const LINES = ['> booting nishant.identity', '> layers: curiosity / CS / intelligence', '> status: still becoming', '> click to reveal']
 export default function Hero() {
   const [open, setOpen] = useState(false)
+  const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches)
   const lines = useTypewriter(LINES)
   const reduce = useReducedMotion()
   const { scrollY } = useScroll()
   const py = useTransform(scrollY, [0, 700], [0, -70]) // portrait drifts up slightly as you scroll
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 640px)')
+    const update = () => setIsMobile(query.matches)
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
   return (
     <section id="origin" className="hero wrap" aria-labelledby="h1">
       <div>
@@ -20,7 +27,7 @@ export default function Hero() {
         <p className="cta"><a className="btn pri" href="#lab">Explore my work</a><a className="btn" href="#connect">Let’s connect</a></p>
         <p className="mono status"><span className="dot" aria-hidden="true" />{profile.status}</p>
       </div>
-      <motion.figure className={`portrait ${open ? 'revealed' : ''}`} style={reduce ? undefined : { y: py }}>
+      <motion.figure className={`portrait ${open ? 'revealed' : ''}`} style={reduce || isMobile ? undefined : { y: py }}>
         <span className="orbit" aria-hidden="true" /><span className="orbit o2" aria-hidden="true" />
         <div className="stage">
           <img src={profile.portrait} alt={profile.portraitAlt} width={182} height={339} />

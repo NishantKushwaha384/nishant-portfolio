@@ -9,10 +9,10 @@ const icons: Record<string, ReactNode> = {
   Email: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>,
 }
 
-export default function SocialLinks({ className = 'logos' }: { className?: string }) {
+export default function SocialLinks({ className = 'logos', exclude = [] }: { className?: string; exclude?: string[] }) {
   return (
     <ul className={className} aria-label="Social links">
-      {profile.socials.map((social) => (
+      {profile.socials.filter((social) => !exclude.includes(social.label)).map((social) => (
         <li key={social.label}>
           <a
             href={social.label === 'Email'

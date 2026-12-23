@@ -7,7 +7,7 @@ export default function ArchViz() {
   const { theme } = useTheme()
   useEffect(() => {
     const c = ref.current!; const ctx = c.getContext('2d')!
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const animate = !matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches
     const dark = theme === 'dark'
     const nodes: { x: number; y: number; z: number; l: number }[] = []
     LAYERS.forEach((n, l) => { for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 + l * 0.5; nodes.push({ x: (l - (LAYERS.length - 1) / 2) * 0.7, y: Math.cos(a) * 0.55, z: Math.sin(a) * 0.55, l }) } })
@@ -28,7 +28,7 @@ export default function ArchViz() {
         const alpha = 0.08 + 0.18 * ((a.s + b.s) / 2 - 0.7)
         ctx.strokeStyle = dark ? `rgba(255,255,255,${alpha})` : `rgba(47,74,99,${alpha * 1.4})`
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke()
-        if (!reduce) {
+        if (animate) {
           const f = (t * 0.00035 + k * 0.137) % 1
           ctx.fillStyle = dark ? 'rgba(255,255,255,.9)' : 'rgba(54,112,130,.9)'
           ctx.beginPath(); ctx.arc(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f, 1.4, 0, 6.3); ctx.fill()
@@ -41,9 +41,18 @@ export default function ArchViz() {
     }
     const loop = (t: number) => { ang += 0.0035; tilt += (target - tilt) * 0.05; draw(t); raf = requestAnimationFrame(loop) }
     const move = (e: PointerEvent) => { target = 0.25 + (e.clientY / innerHeight - 0.5) * 0.6 }
-    const ro = new ResizeObserver(() => { size(); if (reduce) draw(0) }); ro.observe(c); size()
-    if (reduce) draw(0); else { raf = requestAnimationFrame(loop); addEventListener('pointermove', move) }
-    return () => { cancelAnimationFrame(raf); removeEventListener('pointermove', move); ro.disconnect() }
+    const resize = () => { size(); if (!animate) draw(0) }
+    const ro = new ResizeObserver(resize)
+    ro.observe(c)
+    addEventListener('resize', resize)
+    resize()
+    if (!animate) draw(0); else { raf = requestAnimationFrame(loop); addEventListener('pointermove', move) }
+    return () => {
+      cancelAnimationFrame(raf)
+      removeEventListener('pointermove', move)
+      removeEventListener('resize', resize)
+      ro.disconnect()
+    }
   }, [theme])
   return <canvas ref={ref} className="archcanvas" aria-hidden="true" />
 }

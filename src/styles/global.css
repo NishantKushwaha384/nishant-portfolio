@@ -615,13 +615,16 @@ h4 { font-family: var(--mono); font-size: .8rem; color: var(--ac); margin: 28px 
   width: 100%;
   border: 1px solid var(--glass-bd);
   border-radius: var(--r-lg);
-  background: var(--glass);
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015) 48%, rgba(255, 255, 255, 0.035));
+  backdrop-filter: blur(8px) saturate(130%);
+  -webkit-backdrop-filter: blur(8px) saturate(130%);
   box-shadow: var(--glass-shadow);
   overflow: hidden;
   cursor: pointer;
   transition: opacity .9s ease, border-color .25s, box-shadow .25s;
+}
+[data-theme='light'] .arch {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.06) 48%, rgba(255, 255, 255, 0.12));
 }
 .arch:hover { border-color: var(--glass-bd-hover); box-shadow: var(--glass-shadow-lg); }
 .arch.gone { opacity: 0; }

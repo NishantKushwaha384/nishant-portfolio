@@ -20,7 +20,7 @@ export default function Hero() {
         <p className="cta"><a className="btn pri" href="#lab">Explore my work</a><a className="btn" href="#connect">Let’s connect</a></p>
         <p className="mono status"><span className="dot" aria-hidden="true" />{profile.status}</p>
       </div>
-      <motion.figure className="portrait" style={reduce ? undefined : { y: py }}>
+      <motion.figure className={`portrait ${open ? 'revealed' : ''}`} style={reduce ? undefined : { y: py }}>
         <span className="orbit" aria-hidden="true" /><span className="orbit o2" aria-hidden="true" />
         <div className="stage">
           <img src={profile.portrait} alt={profile.portraitAlt} width={182} height={339} />
